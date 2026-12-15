@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-889
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nonresidentialsocialworkcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-889")
+  (:iri-base "https://itonami.cloud/ns/non-residential-social-work-coordination#")
+
+  (class :non-residential-social-work-coordination/CaseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:non-residential-social-work-coordination/DomainGovernedArtifact])
+    (:primary-key :non-residential-social-work-coordination/entityId)
+    (:required [:non-residential-social-work-coordination/entityId :non-residential-social-work-coordination/caseTitle :non-residential-social-work-coordination/contactNotes :non-residential-social-work-coordination/lastContactTimestamp :non-residential-social-work-coordination/isActive :non-residential-social-work-coordination/referralCount])
+    (:invariant "No operation may proceed unless all three governor checks pass; scope-excluded operations are unconditionally rejected.")
+    (:meaning "Enforces three HARD checks on every proposed operation: scope exclusion, confidence gating, and phase-gate validation."))
+
+  (class :non-residential-social-work-coordination/ReferralRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:non-residential-social-work-coordination/DomainGovernedArtifact])
+    (:primary-key :non-residential-social-work-coordination/entityId)
+    (:required [:non-residential-social-work-coordination/entityId :non-residential-social-work-coordination/targetService :non-residential-social-work-coordination/referralStatus :non-residential-social-work-coordination/createdTimestamp :non-residential-social-work-coordination/confidenceScore :non-residential-social-work-coordination/isSafetyFlagged])
+    (:invariant "Advisor proposals carry a confidence score; any proposal below the confidence threshold is gated by the Governor.")
+    (:meaning "Provides a mock or LLM-seam proposal interface that suggests operations based on case context and historical patterns."))
+
+  (class :non-residential-social-work-coordination/BenefitApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:non-residential-social-work-coordination/DomainGovernedArtifact])
+    (:primary-key :non-residential-social-work-coordination/entityId)
+    (:required [:non-residential-social-work-coordination/entityId :non-residential-social-work-coordination/applicationType :non-residential-social-work-coordination/submissionTimestamp :non-residential-social-work-coordination/trackingStatus :non-residential-social-work-coordination/coordinatorNotes :non-residential-social-work-coordination/isEligibilityDetermined])
+    (:invariant "Operations not listed in the allowedOperations set for the active phase are rejected regardless of governor approval.")
+    (:meaning "Controls which operations are permitted at each rollout phase (0 through 3), ensuring staged deployment."))
+
+  (class :non-residential-social-work-coordination/RolloutPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:non-residential-social-work-coordination/DomainGovernedArtifact])
+    (:primary-key :non-residential-social-work-coordination/entityId)
+    (:required [:non-residential-social-work-coordination/entityId :non-residential-social-work-coordination/phaseNumber :non-residential-social-work-coordination/phaseLabel :non-residential-social-work-coordination/isGateOpen :non-residential-social-work-coordination/activatedTimestamp :non-residential-social-work-coordination/allowedOperations])
+    (:invariant "Ledger entries are append-only; no existing entry may be modified or deleted once recorded.")
+    (:meaning "Maintains a string-keyed directory and append-only ledger for all governed actions and case records."))
+
+  (class :non-residential-social-work-coordination/CoordinatorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:non-residential-social-work-coordination/DomainGovernedArtifact])
+    (:primary-key :non-residential-social-work-coordination/entityId)
+    (:required [:non-residential-social-work-coordination/entityId :non-residential-social-work-coordination/coordinatorId :non-residential-social-work-coordination/sessionStartTimestamp :non-residential-social-work-coordination/sessionEndTimestamp :non-residential-social-work-coordination/isAuthenticated :non-residential-social-work-coordination/activePhase])
+    (:invariant "Every operation must traverse all graph nodes in order; no node may be skipped or bypassed.")
+    (:meaning "Models the langgraph-clj StateGraph that orchestrates the flow from advisor proposal through governor checks to operation execution."))
+
+  (class :non-residential-social-work-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:non-residential-social-work-coordination/DomainGovernedArtifact])
+    (:primary-key :non-residential-social-work-coordination/entityId)
+    (:required [:non-residential-social-work-coordination/entityId :non-residential-social-work-coordination/actionType :non-residential-social-work-coordination/actorId :non-residential-social-work-coordination/recordedTimestamp :non-residential-social-work-coordination/governorVerdict :non-residential-social-work-coordination/confidenceAtDecision])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only ledger entry recording a governed action, ensuring traceability and compliance."))
+
+  (relation :non-residential-social-work-coordination/caseHasReferral
+    (:from :non-residential-social-work-coordination/CaseRecord)
+    (:to :non-residential-social-work-coordination/ReferralRequest)
+    (:foreign-key :non-residential-social-work-coordination/entityId))
+
+  (relation :non-residential-social-work-coordination/caseHasBenefitApplication
+    (:from :non-residential-social-work-coordination/CaseRecord)
+    (:to :non-residential-social-work-coordination/BenefitApplication)
+    (:foreign-key :non-residential-social-work-coordination/entityId))
+
+  (relation :non-residential-social-work-coordination/sessionOperatesInPhase
+    (:from :non-residential-social-work-coordination/CoordinatorSession)
+    (:to :non-residential-social-work-coordination/RolloutPhase)
+    (:foreign-key :non-residential-social-work-coordination/entityId))
+
+  (relation :non-residential-social-work-coordination/actionRecordedInLedger
+    (:from :non-residential-social-work-coordination/CaseRecord)
+    (:to :non-residential-social-work-coordination/AuditLedgerEntry)
+    (:foreign-key :non-residential-social-work-coordination/entityId))
+
+  (relation :non-residential-social-work-coordination/referralTrackedBySession
+    (:from :non-residential-social-work-coordination/CoordinatorSession)
+    (:to :non-residential-social-work-coordination/ReferralRequest)
+    (:foreign-key :non-residential-social-work-coordination/entityId))
+
+  (action :non-residential-social-work-coordination/log-case-contact-note
+    (:target :non-residential-social-work-coordination/CaseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a routine case-contact note to the specified case record, updating the last contact timestamp."))
+
+  (action :non-residential-social-work-coordination/schedule-appointment
+    (:target :non-residential-social-work-coordination/CaseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a counseling or referral appointment linked to the case, coordinating timing only."))
+
+  (action :non-residential-social-work-coordination/coordinate-referral
+    (:target :non-residential-social-work-coordination/ReferralRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or updates an external service referral coordination record; coordination only, never actuates."))
+
+  (action :non-residential-social-work-coordination/coordinate-benefits-application-assistance
+    (:target :non-residential-social-work-coordination/BenefitApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Tracks a welfare or benefits application for the case; coordination and tracking only, never eligibility."))
+
+  (action :non-residential-social-work-coordination/flag-safety-concern
+    (:target :non-residential-social-work-coordination/ReferralRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a referral or case with a safety flag, triggering governor review and escalation."))
+
+  (action :non-residential-social-work-coordination/advance-rollout-phase
+    (:target :non-residential-social-work-coordination/RolloutPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the system to the next staged rollout phase, gating operations accordingly."))
+
+)

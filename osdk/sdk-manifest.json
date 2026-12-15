@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-889-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic889",
+  "ontologySha256": "eadd44cac280a6495477b9a0fd456941c4bfa5d8fc7f219295ded4c5ccf892e3",
+  "ontologyMetadataSha256": "f64a07275b6b0fcfa516ec98b4f008cd92fe7a177fe87bf9e41d6cd5e19ff291",
+  "sdkTreeSha256": "8edcf61bac38f8bf190d3185fd86b9c249d68f1131444226c39443d5ed913276",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f2bd621d3e1cd18194e839b4de8d9bedc8f2f8ab9e538d0ff33e09db231ca02a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "84023ba9cccaf65774cc8a48d16fe1e0bb9ce229fb4b7cab34532640fe973c6a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a29e73496e67869d7821bb1e90ce8dda81d9accb3c5d8acefc66179244abd9ac"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceRolloutPhase.ts",
+      "sha256": "3024ec62417a3d65bec7f6f2373fa9b88990d3699466cf292337b5f1c7d5a76b"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateBenefitsApplicationAssistance.ts",
+      "sha256": "e5a86d42f684cfa35015c5bf4c07497ac0aa383d4486cac064889ddee4e20185"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateReferral.ts",
+      "sha256": "1d419ee193344dcdf9a7dfef35ab950de2f71c0aa69e5e15c7aed50f5da1b68f"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "4e923a35105d06b2938c51d6a851c0da21593c8204a4802bc8dbd3366dfee375"
+    },
+    {
+      "path": "sdk/ontology/actions/logCaseContactNote.ts",
+      "sha256": "823a82df4f81491d1649d6052842582f0f87f4c1ee8225348bfb5883e5e86a6b"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleAppointment.ts",
+      "sha256": "822337818edcdf9e19345dddae0b23a072c9da3161de2bb0cbf31f12156da92f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1f947fdae7f3c1787f4692ae024c48810a7db1840eced6fe4fd1ee21f263d1dc"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e09da612e0bed33d3acb742c6ca236d6918abc463d339fa6064ceec4a81c9398"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "7c018fd1f3521a24e1b9a343ae6860f21b0f519e6e1ae3ed0d7ecbe444e98803"
+    },
+    {
+      "path": "sdk/ontology/objects/BenefitApplication.ts",
+      "sha256": "a5497090603fefd22680875499f4efc6e4cfe13fb5e9f479fdec8b7de513a09a"
+    },
+    {
+      "path": "sdk/ontology/objects/CaseRecord.ts",
+      "sha256": "bcd0761d80d3d26a7282e57eb71ad81d4ff27fbfdbce4056a16fbd7bea24e5d9"
+    },
+    {
+      "path": "sdk/ontology/objects/CoordinatorSession.ts",
+      "sha256": "2aad4ee7941b655c8bdfa2b90e4ac80de3e560c46afbafeea05652101ea9ad0a"
+    },
+    {
+      "path": "sdk/ontology/objects/ReferralRequest.ts",
+      "sha256": "999fc5c44534c5f6ae148fecb2391eaa7974bf30645aa7416b31da6ee1ca5d6e"
+    },
+    {
+      "path": "sdk/ontology/objects/RolloutPhase.ts",
+      "sha256": "5a4a113b87e02a4d39f5bb9ad57b85747e1428277415f798014c0602127ab237"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
