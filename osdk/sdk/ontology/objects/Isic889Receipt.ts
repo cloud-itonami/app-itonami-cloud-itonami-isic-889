@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaseRecord } from './CaseRecord.js';
+import type { Isic889SchemeEntry } from './Isic889SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BenefitApplication {
+export namespace Isic889Receipt {
   export type PropertyKeys =
-    | 'applicationType'
-    | 'coordinatorNotes'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEligibilityDetermined'
-    | 'submissionTimestamp'
-    | 'trackingStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentCase: $SingleLinkAccessor<CaseRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic889SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicationType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoordinatorNotes'
-     */
-    readonly coordinatorNotes: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace BenefitApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace BenefitApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsEligibilityDetermined'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEligibilityDetermined: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TrackingStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trackingStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace BenefitApplication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BenefitApplication, BenefitApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic889Receipt, Isic889Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BenefitApplication.Props = keyof BenefitApplication.Props,
-  > = $Osdk.Instance<BenefitApplication, OPTIONS, K>;
+    K extends keyof Isic889Receipt.Props = keyof Isic889Receipt.Props,
+  > = $Osdk.Instance<Isic889Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BenefitApplication.Props = keyof BenefitApplication.Props,
+    K extends keyof Isic889Receipt.Props = keyof Isic889Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BenefitApplication extends $ObjectTypeDefinition {
+export interface Isic889Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BenefitApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic889Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BenefitApplication.ObjectSet;
-    props: BenefitApplication.Props;
-    linksType: BenefitApplication.Links;
-    strictProps: BenefitApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BenefitApplication';
-    description: 'A welfare or benefits-application assistance record; coordination and tracking only, never eligibility determination.';
-    displayName: 'Benefit Application';
+    objectSet: Isic889Receipt.ObjectSet;
+    props: Isic889Receipt.Props;
+    linksType: Isic889Receipt.Links;
+    strictProps: Isic889Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic889Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-889.';
+    displayName: 'ISIC-889 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface BenefitApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCase: $ObjectMetadata.Link<CaseRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic889SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationType'
+       *   display name: 'CanonicalTargetId'
        */
-      applicationType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoordinatorNotes'
-       */
-      coordinatorNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface BenefitApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface BenefitApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEligibilityDetermined'
+       *   display name: 'OntologyVerificationState'
        */
-      isEligibilityDetermined: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'ReceiptId'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackingStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      trackingStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface BenefitApplication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BenefitApplication';
+    rid: 'ri.Isic889Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BenefitApplication = {
+export const Isic889Receipt = {
   type: 'object',
-  apiName: 'BenefitApplication',
+  apiName: 'Isic889Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BenefitApplication',
+    rid: 'ri.Isic889Receipt',
   },
-} satisfies BenefitApplication & { internalDoNotUseMetadata: { rid: string } } as BenefitApplication;
+} satisfies Isic889Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic889Receipt;

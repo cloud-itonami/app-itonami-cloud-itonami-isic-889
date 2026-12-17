@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-889" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-889-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.nonresidentialsocialworkcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic889" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic889" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISIC 889 Social Work Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Coordination-only ontology for non-residential community social work activities (ISIC Rev.4 class 889), governing case records, referrals, benefit applications, and staged rollout phases." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/non-residential-social-work-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-889 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-889: cloud-itonami-isic-889" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic889ToRepositoryAnchor",
+    "fromObject": "Isic889SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic889ToCanonicalParent",
+    "fromObject": "Isic889SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 4 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-889-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CaseRecord": "entityId",
-  "ReferralRequest": "entityId",
-  "BenefitApplication": "entityId",
-  "RolloutPhase": "entityId",
-  "CoordinatorSession": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isic889SchemeEntry": "schemeEntryId",
+  "Isic889ConceptNode": "conceptNodeId",
+  "Isic889CrosswalkEdge": "crosswalkEdgeId",
+  "Isic889Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-case-contact-note": {
-    "objectType": "CaseRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic889SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-appointment": {
-    "objectType": "CaseRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic889ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "coordinate-referral": {
-    "objectType": "ReferralRequest",
-    "primaryKey": "entityId"
-  },
-  "coordinate-benefits-application-assistance": {
-    "objectType": "BenefitApplication",
-    "primaryKey": "entityId"
-  },
-  "flag-safety-concern": {
-    "objectType": "ReferralRequest",
-    "primaryKey": "entityId"
-  },
-  "advance-rollout-phase": {
-    "objectType": "RolloutPhase",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic889CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
