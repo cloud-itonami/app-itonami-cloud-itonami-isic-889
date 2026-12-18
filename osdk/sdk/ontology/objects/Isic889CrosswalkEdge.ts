@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RolloutPhase } from './RolloutPhase.js';
-import type { ReferralRequest } from './ReferralRequest.js';
+import type { Isic889ConceptNode } from './Isic889ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CoordinatorSession {
+export namespace Isic889CrosswalkEdge {
   export type PropertyKeys =
-    | 'activePhase'
-    | 'coordinatorId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuthenticated'
-    | 'sessionEndTimestamp'
-    | 'sessionStartTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly activePhaseViaSessionOperatesInPhase: RolloutPhase.ObjectSet;
-    readonly referralRequests: ReferralRequest.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic889ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivePhase'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activePhase: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoordinatorId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly coordinatorId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace CoordinatorSession {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace CoordinatorSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthenticated'
+     *   display name: 'MappingRelation'
      */
-    readonly isAuthenticated: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionEndTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionEndTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionStartTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionStartTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CoordinatorSession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CoordinatorSession, CoordinatorSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic889CrosswalkEdge, Isic889CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinatorSession.Props = keyof CoordinatorSession.Props,
-  > = $Osdk.Instance<CoordinatorSession, OPTIONS, K>;
+    K extends keyof Isic889CrosswalkEdge.Props = keyof Isic889CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic889CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinatorSession.Props = keyof CoordinatorSession.Props,
+    K extends keyof Isic889CrosswalkEdge.Props = keyof Isic889CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CoordinatorSession extends $ObjectTypeDefinition {
+export interface Isic889CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CoordinatorSession';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic889CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CoordinatorSession.ObjectSet;
-    props: CoordinatorSession.Props;
-    linksType: CoordinatorSession.Links;
-    strictProps: CoordinatorSession.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CoordinatorSession';
-    description: 'An authenticated session for a social work coordinator operating within the system.';
-    displayName: 'Coordinator Session';
+    objectSet: Isic889CrosswalkEdge.ObjectSet;
+    props: Isic889CrosswalkEdge.Props;
+    linksType: Isic889CrosswalkEdge.Links;
+    strictProps: Isic889CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic889CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-889 concepts to external registries.';
+    displayName: 'ISIC-889 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface CoordinatorSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      activePhaseViaSessionOperatesInPhase: $ObjectMetadata.Link<RolloutPhase, true>;
-      referralRequests: $ObjectMetadata.Link<ReferralRequest, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic889ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivePhase'
+       *   display name: 'CanonicalTargetId'
        */
-      activePhase: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoordinatorId'
+       *   display name: 'ConceptNodeId'
        */
-      coordinatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface CoordinatorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface CoordinatorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthenticated'
+       *   display name: 'MappingRelation'
        */
-      isAuthenticated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionEndTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionEndTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStartTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CoordinatorSession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CoordinatorSession';
+    rid: 'ri.Isic889CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CoordinatorSession = {
+export const Isic889CrosswalkEdge = {
   type: 'object',
-  apiName: 'CoordinatorSession',
+  apiName: 'Isic889CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CoordinatorSession',
+    rid: 'ri.Isic889CrosswalkEdge',
   },
-} satisfies CoordinatorSession & { internalDoNotUseMetadata: { rid: string } } as CoordinatorSession;
+} satisfies Isic889CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic889CrosswalkEdge;
